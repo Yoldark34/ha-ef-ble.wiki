@@ -34,8 +34,8 @@ becomes integral part of the authentication mechanism, but usually user don't se
 visible through:
 * If you have root on your device with ef app: from `mmkv` db. Look at the file
   `/data/data/com.ecoflow/files/mmkv/mmkv.default` - binary, but you can find `user_id` field.
-* By log in to ecoflow site: go to https://us.ecoflow.com/ , open dev console and switch to
-  "Network" tab. Then login and find POST to https://api-a.ecoflow.com/auth/login - the response
-  contains json, which have data.user.userId field string.
+* By log in to ecoflow site: go to https://us.ecoflow.com/ , open dev console of your browser (press
+  F12) and switch to "Network" tab. Then login and find POST to https://api-a.ecoflow.com/auth/login.
+  The response contains json, which have data.user.userId field string.
 
 After configuration device will be added and you can use it.
