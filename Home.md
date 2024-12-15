@@ -39,3 +39,7 @@ visible through:
   The response contains json, which have data.user.userId field string.
 
 After configuration device will be added and you can use it.
+
+## Additional help
+
+Besides general Issues you can use [this Home Assistant community thread](https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794) to ask for questions or if you want to find some useful workaround.
