@@ -37,6 +37,8 @@ visible through:
 * By log in to ecoflow site: go to https://us.ecoflow.com/ , open dev console of your browser (press
   F12) and switch to "Network" tab. Then login and find POST to https://api-a.ecoflow.com/auth/login.
   The response contains json, which have data.user.userId field string.
+   ![api_get_userId](https://github.com/user-attachments/assets/dd8edcbc-7da6-4556-a5f6-bf7b19b74a73)
+
 
 After configuration device will be added and you can use it.
 
