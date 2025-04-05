@@ -27,7 +27,11 @@ support anything you will find here.
 Install the integration as custom_component and it will automatically find the supported devices.
 If it did not find anything - you can try to add device manually, just go to HA integrations, click
 "Add Integration" button and select "EcoFlow BLE (Unofficial)". It will show you menu where you can
-select the device and provide your EcoFlow UserID there.
+select the device and provide/find your EcoFlow UserID there.
+
+The helper allows you to quickly find your user ID by requesting your login/password - they are not
+stored in the configuration and used once just to send a request to ecoflow API to receive back your
+ID. In case it doesn't work or you don't trust the implementation - you can always find it by hand:
 
 Two ways to find your UserID - it's sent to device when you bind it to your EcoFlow account and
 becomes integral part of the authentication mechanism, but usually user don't see it. It's only
@@ -45,3 +49,31 @@ After configuration device will be added and you can use it.
 ## Additional help
 
 Besides general Issues you can use [this Home Assistant community thread](https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794) to ask for questions or if you want to find some useful workaround.
+
+## FAQ
+
+### **I frequently see that device is disconnected or log shows alot of exceptions about CRC/padding**
+
+This is a well-known issue with instability of the BLE protocol - unfortunately I found not much
+ways to make it more stable, but to put the BLE adapter as close as possible to the device. If
+you see those errors - make sure nothing significant is crossing the line of sight from adapter
+to the target device. If you feel like debugging, you can check those suggestions: https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794/58
+
+Also that could be an unstable drivers for your BLE adapter - unfortunately linux kernel sometimes
+breaks the Bluetooth stack (it's very complicated), so one solution I found is to use ESPHome BLE
+Proxy ([here you can find config I used](https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794/42))
+
+### **My device is not supported, could you add it to the integration?**
+
+I would gladly accept the change (PR) with the implementation - the framework in ef-ble allows to
+relatively easy add a new device if it's based on BLEv2 EcoFlow protocol. But I would not be able
+to create this logic for you, because:
+1. I have no such device, means I can't properly test it and getting back and forth with the users
+trying to figure out what's going wrong is a huge pain. So nope, no way I will spend my time on it.
+2. I can make sure the integration works with my devices, because I have them. So long-term support
+is possible just if you using the device through the integration. Devices getting new firmware, HA
+updates frequently, so I have enough to think about already.
+3. I'm lazy ass and would prefer someone else who needs the result to do the job. That how it goes.
+
+But since EcoFlow is creating good hardware - I think we're in luck to have alot of people around,
+so please create a ticket and it will wait for the developer with the device to add it's support.
