@@ -57,14 +57,18 @@ Besides general Issues you can use [this Home Assistant community thread](https:
 
 ### **I frequently see that device is disconnected or log shows alot of exceptions about CRC/padding**
 
-This is a well-known issue with instability of the BLE protocol - unfortunately I found not much
+* This is a well-known issue with instability of the BLE protocol - unfortunately I found not much
 ways to make it more stable, but to put the BLE adapter as close as possible to the device. If
 you see those errors - make sure nothing significant is crossing the line of sight from adapter
 to the target device. If you feel like debugging, you can check those suggestions: https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794/58
 
-Also that could be an unstable drivers for your BLE adapter - unfortunately linux kernel sometimes
+* Also that could be an unstable drivers for your BLE adapter - unfortunately linux kernel sometimes
 breaks the Bluetooth stack (it's very complicated), so one solution I found is to use ESPHome BLE
 Proxy ([here you can find config I used](https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794/42))
+
+* Another thing could hunt you - is the limited amount of slots on BLEProxy. So please make sure you
+have not too much devices, otherwise they will fight for the slots and we don't need any hussle in
+our automation.
 
 ### **My device is not supported, could you add it to the integration?**
 
