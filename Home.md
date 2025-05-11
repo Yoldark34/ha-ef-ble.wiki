@@ -66,7 +66,7 @@ to the target device. If you feel like debugging, you can check those suggestion
 breaks the Bluetooth stack (it's very complicated), so one solution I found is to use ESPHome BLE
 Proxy ([here you can find config I used](https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794/42))
 
-* Another thing could hunt you - is the limited amount of slots on BLEProxy. So please make sure you
+* Another thing could haunt you - is the limited amount of slots on BLEProxy. So please make sure you
 have not too much devices, otherwise they will fight for the slots and we don't need any hussle in
 our automation.
 
