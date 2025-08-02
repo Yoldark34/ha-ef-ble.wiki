@@ -62,9 +62,19 @@ ways to make it more stable, but to put the BLE adapter as close as possible to 
 you see those errors - make sure nothing significant is crossing the line of sight from adapter
 to the target device. If you feel like debugging, you can check those suggestions: https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794/58
 
-* Also that could be an unstable drivers for your BLE adapter - unfortunately linux kernel sometimes
-breaks the Bluetooth stack (it's very complicated), so one solution I found is to use ESPHome BLE
-Proxy ([here you can find config I used](https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794/42))
+* Also that could be an unstable drivers for your BLE adapter or improper config of BLEProxy:
+unfortunately linux kernel sometimes breaks the Bluetooth stack (it's very complicated), so one
+solution I found is to use ESPHome BLE Proxy ([here you can find config I used](https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794/42)). It's very important to make sure `scan_parameters` will not interrupt the
+connectivity, in my case this helped:
+   ```diff
+   ...
+    esp32_ble_tracker:
+      scan_parameters:
+   -    interval: 1100ms
+   -    window: 1100ms
+        active: true
+   ...
+   ```
 
 * Another thing could haunt you - is the limited amount of slots on BLEProxy. So please make sure you
 have not too much devices, otherwise they will fight for the slots and we don't need any hussle in
