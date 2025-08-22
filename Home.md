@@ -65,7 +65,7 @@ to the target device. If you feel like debugging, you can check those suggestion
 * Also that could be an unstable drivers for your BLE adapter or improper config of BLEProxy:
 unfortunately linux kernel sometimes breaks the Bluetooth stack (it's very complicated), so one
 solution I found is to use ESPHome BLE Proxy ([here you can find config I used](https://community.home-assistant.io/t/ecoflow-ble-unofficial/774794/42)). It's very important to make sure `scan_parameters` will not interrupt the
-connectivity, in my case this helped:
+connectivity, in my case removing of those interval and window keys (marked minus and red in the diff) helped:
    ```diff
    ...
     esp32_ble_tracker:
