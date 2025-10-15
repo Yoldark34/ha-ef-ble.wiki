@@ -39,12 +39,11 @@ ID. In case it doesn't work or you don't trust the implementation - you can alwa
 Two ways to find your UserID - it's sent to device when you bind it to your EcoFlow account and
 becomes integral part of the authentication mechanism, but usually user don't see it. It's only
 visible through:
-* If you have root on your device with ef app: from `mmkv` db. Look at the file
-  `/data/data/com.ecoflow/files/mmkv/mmkv.default` - binary, but you can find `user_id` field.
 * By log in to ecoflow site: go to https://us.ecoflow.com/ , open dev console of your browser (press
   F12) and switch to "Network" tab. Then login and find POST to https://api-a.ecoflow.com/auth/login.
   The response contains json, which have data.user.userId field string.
    ![api_get_userId](https://github.com/user-attachments/assets/dd8edcbc-7da6-4556-a5f6-bf7b19b74a73)
+* If you have root on your device with ef app and have a courage to figure it out no matter what, you can get the info from `efmmkv` encrypted db of the ecoflow android application. Please follow the https://github.com/rabits/ha-ef-ble/issues/86 description (thanks to @kotori2).
 
 
 After configuration device will be added and you can use it.
