@@ -74,6 +74,47 @@ connectivity, in my case removing of those interval and window keys (marked minu
         active: true
    ...
    ```
+   That's my whole config right here in case someone just want to start from scratch (it uses 1 esp32 devboard per connection, because previously I had issues with disconnecting of my secondary SHP2 - now with separated devboards it works stable):
+   ```yaml
+   esphome:
+     name: bluetooth-proxy-01
+     friendly_name: Bluetooth Proxy 01
+
+   esp32:
+     board: esp32dev
+     framework:
+       type: esp-idf
+
+   # Enable logging
+   logger:
+
+   # Enable Home Assistant API
+   api:
+     encryption:
+       key: "<KEY_BASE64>"
+
+   ota:
+     - platform: esphome
+       password: "<PASSWORD_OTA>"
+
+   wifi:
+     domain: .local
+     ssid: !secret wifi_ssid
+     password: !secret wifi_password
+
+     # Enable fallback hotspot (captive portal) in case wifi connection fails
+     ap:
+       ssid: "Bluetooth-Proxy-01"
+       password: "<PASSWORD_AP>"
+
+   esp32_ble_tracker:
+     scan_parameters:
+       active: true
+
+   bluetooth_proxy:
+     active: true
+     connection_slots: 1 # 1 connection per proxy - it's much more stable this way. Concurrent connections has tendency to fail.
+   ```
 
 * Another thing could haunt you - is the limited amount of slots on BLEProxy. So please make sure you
 have not too much devices, otherwise they will fight for the slots and we don't need any hussle in
