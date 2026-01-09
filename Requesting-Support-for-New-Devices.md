@@ -9,7 +9,7 @@ If you own a device that is not yet supported, you can send us a request to add 
 
 # Connecting to Unsupported Devices
 
-Starting from version **TODO: add version after release**, this integration allows connection to devices that are not yet supported for the purpose of collecting raw packets that we can use for adding support for new devices.
+Starting from version [v0.6.0](https://github.com/rabits/ha-ef-ble/releases/tag/v0.6.0), this integration allows connection to devices that are not yet supported for the purpose of collecting raw packets that we can use for adding support for new devices.
 
 The following sections are steps to get the diagnostics info.
 
