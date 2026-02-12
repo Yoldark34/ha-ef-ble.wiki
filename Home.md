@@ -2,13 +2,6 @@ Welcome to the ha-ef-ble wiki!
 
 This page is made to help you to connect your HA to EcoFlow BLE device and do whatever you want.
 
-Recognized devices:
-* Smart Home Panel 2 (EF-HD3####, FW Version: 4.0.0.122, WiFi Version: 2.0.1.20)
-* Delta Pro Ultra (EF-YJ####, FW Version: 5.0.0.25, WiFi Version: 2.0.2.4)
-* River 3 (Plus, UPS) (EF-R3####, FW Version: 1.0.0.0)
-* Delta 3 (Plus, 1500) (EF-D3####, FW Version: 6.49.76.57)
-* Delta Pro 3 (EF-DP3####)
-
 **NOTICE**: this integration utilizes Bluetooth LE of the EF device, which is supporting just one
 connection at a time - so if you want to manage the device through BLE from your phone, you will
 need to disable this device in HA for that and later re-enable it to continue to collect data. It's
@@ -34,7 +27,8 @@ select the device and provide/find your EcoFlow UserID there.
 
 The helper allows you to quickly find your user ID by requesting your login/password - they are not
 stored in the configuration and used once just to send a request to ecoflow API to receive back your
-ID. In case it doesn't work or you don't trust the implementation - you can always find it by hand:
+ID. In case it doesn't work, you can also use this tool https://gnox.github.io/user_id. If you don't 
+trust either of these implementations - you can always find it by hand:
 
 Two ways to find your UserID - it's sent to device when you bind it to your EcoFlow account and
 becomes integral part of the authentication mechanism, but usually user don't see it. It's only
@@ -44,6 +38,7 @@ visible through:
   The response contains json, which have data.user.userId field string.
    ![api_get_userId](https://github.com/user-attachments/assets/dd8edcbc-7da6-4556-a5f6-bf7b19b74a73)
 * If you have root on your device with ef app and have a courage to figure it out no matter what, you can get the info from `efmmkv` encrypted db of the ecoflow android application. Please follow the https://github.com/rabits/ha-ef-ble/issues/86 description (thanks to @kotori2).
+
 
 
 After configuration device will be added and you can use it.
