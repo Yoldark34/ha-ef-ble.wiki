@@ -7,7 +7,7 @@ There are two ways to get this data:
 The latter is easier and preferred way to get this data. The following section explains how to get good samples.
 
 > [!CAUTION]
-> Any of these options may expose sensitive data such as serial number, time zone or in the worst case your full GPS location and we're not able to redact it easily so be careful when sharing this data publicly. Most of the devices do not contain any sensitive info so it should be safe to share publicly - if you can find any sensitive info in the Ecoflow app or inputted it there at some point, it is likely that it will be sent in the messages.
+> Any of these options may expose sensitive data such as serial number, time zone or in the worst case your full GPS location and we're not able to redact it easily so be careful when sharing this data publicly. Most of the devices do not contain any sensitive info so it should be safe to share publicly - if you can find any sensitive info in the Ecoflow app or inputted it there at some point, it is likely that it will be sent in the messages. If you don't want to risk sharing these publicly, you can send it as an email to requests@gnox.dev as an attachment or a single use link to a file using a service such as https://wormhole.app/.
 
 ## Getting Diagnostics Data
 
