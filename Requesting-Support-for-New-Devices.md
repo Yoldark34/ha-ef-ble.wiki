@@ -94,6 +94,8 @@ If you successfully added the device, go to the device page and wait until the s
 
 > [!CAUTION]
 > Some devices may send identifying information about you in the messages such as time zone, serial numbers or in the worst case your full GPS information (i.e. SHP). If you don't want to risk sharing these publicly, you can send it as an email to `requests@gnox.dev` as an attachment or a single use link to a file using a service such as https://wormhole.app.
+>
+> **NOTE: Starting from [v0.6.9](https://github.com/rabits/ha-ef-ble/releases/tag/v0.6.9), potentially sensitive data is encrypted and only accessible by developers of this integration.**
 
 <table>
   <tr align="center">
