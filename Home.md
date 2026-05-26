@@ -120,6 +120,57 @@ connectivity, in my case removing of those interval and window keys (marked minu
 have not too much devices, otherwise they will fight for the slots and we don't need any hussle in
 our automation.
 
+* If you have SHP2 or another high-data device - it's recommended to switch to Ethernet-enabled BLEProxy,
+for example `Waveshare ESP32-S3 ETH Development Board` - it allows to offload WiFi management to ETH and
+shows much more stable behavior with such hungry clients like SHP2. Config:
+   ```yaml
+   esphome:
+     name: bluetooth-proxy-04
+     friendly_name: Bluetooth Proxy 04
+
+   esp32:
+     board: esp32-s3-devkitc-1
+     flash_size: 16MB
+     framework:
+       type: esp-idf
+
+   # Enable logging
+   logger:
+
+   # Enable Home Assistant API
+   api:
+     encryption:
+       key: "<KEY_BASE64>"
+
+   ota:
+     - platform: esphome
+       password: "<PASSWORD_OTA>"
+
+   ethernet:
+     type: W5500
+     mosi_pin: GPIO11
+     miso_pin: GPIO12
+     clk_pin: GPIO13
+     cs_pin: GPIO14
+     reset_pin: GPIO9
+     interrupt_pin: GPIO10
+     #clock_speed: 25MHz
+
+   esp32_ble_tracker:
+     # The default scan parameters are recommended.
+     # Aggressive scan settings (e.g., interval/window of 1100ms) typically
+     # provide no benefit while increasing CPU usage and may cause
+     # overheating on some PoE-based proxies.
+
+   bluetooth_proxy:
+     active: true
+     connection_slots: 4
+
+   button:
+     - platform: restart
+       name: "Reboot"
+   ```
+
 ### **My device is not supported, could you add it to the integration?**
 
 I would gladly accept the change (PR) with the implementation - the framework in ef-ble allows to
