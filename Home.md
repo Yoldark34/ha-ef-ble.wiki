@@ -181,6 +181,7 @@ we're not going to do that.
 
 Instead it's relatively simple to do using HA helpers, but that will require some work on your
 side. Here are some useful links for you to figure it out:
+* https://www.home-assistant.io/docs/energy/faq/#creating-an-energy-sensor-out-of-a-power-sensor
 * https://www.home-assistant.io/integrations/integration/
 
 And here is my simple setup as an example:
