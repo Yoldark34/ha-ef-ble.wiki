@@ -171,6 +171,41 @@ shows much more stable behavior with such hungry clients like SHP2. Config:
        name: "Reboot"
    ```
 
+### **I want to see my device in Energy dashboard, but ef-ble is not visible there**
+
+The thing is - Ecoflow devices are (with some exceptions) not providing any over time calculations,
+they provide just momentary measurements. In order to calculate the actual W/h you need to take
+those measurements and take an integral of them over time (find an area). We don't want to
+complicate the integration even further (maintenance/support is already a serious burden) - so no
+we're not going to do that.
+
+Instead it's relatively simple to do using HA helpers, but that will require some work on your
+side. Here are some useful links for you to figure it out:
+* https://www.home-assistant.io/integrations/integration/
+
+And here is my simple setup as an example:
+* I have 4xDPU inverters (HV and LV PV inputs) connected to 2xSHP2 panels (primary and secondary).
+* I've connected 2xSHP2 panels to HA and receiving all the data needed through them.
+* The idea:
+   * Find all solar inputs, grid inputs, battery inputs and battery outputs
+   * Convert their momentary measurements (W) to amount of energy per duration (W/h)
+   * Put that into the Energy dashboard so it's easy to understand
+
+1. Find all your important inputs and create Settings->Devices->Helper : Integral sensor:
+
+    <img width="400" alt="primary_ch1_pv_hv" src="https://github.com/user-attachments/assets/03c11bd9-5eab-4125-9ad9-045b3a7bde90" /><img width="400" alt="primary_ch1_pv_lv" src="https://github.com/user-attachments/assets/4c15207b-22d0-476a-8bfe-1f6a18a378cf" />
+
+2. Optional: Create templates to sum the needed inputs (just for convenience):
+
+    <img width="400" alt="primary_ch1_input" src="https://github.com/user-attachments/assets/de031f49-a8c2-4de0-bd16-80833388c5e5" />
+
+3. Use those created entities in your HA Energy dashboard:
+
+    <img width="1000" alt="energy_dashboard" src="https://github.com/user-attachments/assets/e75f8b42-12ca-4d32-ba4c-58a65bae4d12" />
+    <img width="400" alt="energy_config_1" src="https://github.com/user-attachments/assets/50dc056d-42b7-42a3-b150-4dd78d3011c2" /><img width="400" alt="energy_config_2" src="https://github.com/user-attachments/assets/1d796b2c-9802-4fda-9b02-b7e69232072f" />
+
+Hopefully this helps!
+
 ### **My device is not supported, could you add it to the integration?**
 
 I would gladly accept the change (PR) with the implementation - the framework in ef-ble allows to
