@@ -183,6 +183,7 @@ Instead it's relatively simple to do using HA helpers, but that will require som
 side. Here are some useful links for you to figure it out:
 * https://www.home-assistant.io/docs/energy/faq/#creating-an-energy-sensor-out-of-a-power-sensor
 * https://www.home-assistant.io/integrations/integration/
+* https://github.com/rabits/ha-ef-ble/discussions/444
 
 And here is my simple setup as an example:
 * I have 4xDPU inverters (HV and LV PV inputs) connected to 2xSHP2 panels (primary and secondary).
