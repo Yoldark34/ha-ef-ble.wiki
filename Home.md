@@ -56,6 +56,23 @@ Besides general Issues you can use [this Home Assistant community thread](https:
 
 ### **I frequently see that device is disconnected or log shows alot of exceptions about CRC/padding**
 
+> [!IMPORTANT]
+> **Using an ESPHome Bluetooth proxy with WiFi on 2026.8.0 or newer? Check this first.** That
+> release changed a default so that the BLE scan `window` equals `interval` when WiFi is configured,
+> where `window` previously defaulted to 30ms. Scanning is therefore continuous now - the same thing
+> as the aggressive `1100ms/1100ms` warned about below, but on by default. WiFi and BLE share one
+> radio, so a radio that never stops scanning has no time left to service an active connection: the
+> link dies with a supervision timeout a few seconds after connecting, and devices sending large
+> messages also lose the continuation notifications of split frames, which appears as
+> `Failed to decode ...` or `incorrect CRC16`. Set the window back explicitly:
+>
+> ```yaml
+> esp32_ble_tracker:
+>   scan_parameters:
+>     interval: 320ms
+>     window: 30ms
+> ```
+
 * This is a well-known issue with instability of the BLE protocol - unfortunately I found not much
 ways to make it more stable, but to put the BLE adapter as close as possible to the device. If
 you see those errors - make sure nothing significant is crossing the line of sight from adapter
