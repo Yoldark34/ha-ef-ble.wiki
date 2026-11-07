@@ -1,0 +1,56 @@
+This page covers the STREAM 5000 and STREAM AC 5000 batteries in this fork.
+
+## How a pack works
+
+Linked batteries form a pack that behaves as one system:
+
+- Settings such as the backup reserve apply to the whole pack, whichever battery receives them.
+- Every battery reports the same pack totals, so they are not added or averaged.
+- One battery is the master. Roles can change, so nothing here depends on a fixed master.
+- The master also reports each battery by serial, so one Bluetooth link can show both.
+
+The EcoFlow app groups batteries as Space > System > batteries. A `Pack Stream 5000` device matches one system.
+
+## Devices
+
+Add each battery as usual. The `Pack Stream 5000` device is created by itself once a battery reports its system, with the batteries under it. Their own entries (`EF-xxxxx`) only hold the Bluetooth connections and have no device: keep them, since removing one drops that connection.
+
+## Pack Status
+
+Use this sensor in automations. It stays available even when the rest of the pack is not.
+
+| State | Meaning |
+|---|---|
+| `ready` | Every battery is connected and the pack's values are known |
+| `degraded` | At least one battery is missing. Commands still work |
+| `waiting` | Connected, but no full report has arrived yet |
+| `offline` | No battery is connected |
+
+## Commands
+
+Pack controls go to the master, then to the other batteries if it can't be reached. If no battery answers, the command fails with an error rather than doing nothing. AC ports are per battery and need that battery's own link.
+
+The backup reserve drives the battery: above the state of charge it charges from the grid, below it the battery covers the house, and equal to it the battery holds.
+
+## Where the values come from
+
+A battery's power, state of charge and solar inputs come from its own reports and from the master's, and the latest wins. Temperature, capacity, remaining times, role and AC ports only come from the battery's own link, so they stop updating while it is disconnected.
+
+The batteries report figures measured after the inverter, without conversion losses. A smart plug on the battery's supply reads higher while charging.
+
+## Report Interval
+
+Batteries send a full report every 2 minutes without the app. The pack sets this to 30 s by default, between 10 and 120 s. A battery forgets it when its Bluetooth link drops, so it is sent again after each reconnection, up to 5 minutes later. The app does not offer this setting, so it is an experimental addition.
+
+## Known limitations
+
+- The firmware version is not reported over Bluetooth, so it stays empty.
+- Falling back from master to slave is covered by automated tests only, not yet on real hardware.
+- Several packs are covered by automated tests only.
+- Solar inputs and the backup port have not yet been checked against real solar production or a real load.
+- The charging limit is capped at 3000 W, from what a unit reported rather than a limit found in the app.
+- Telemetry can stay away for several minutes after a connection.
+
+## Troubleshooting
+
+**A battery will not connect (`No backend with an available connection slot`).** Home Assistant's Bluetooth adapter may not hear it, even if another scanner does. A Shelly or EcoFlow plug is a scan-only relay and can't connect. Restarting the battery has fixed this. Its main values still arrive through the master in the meantime.

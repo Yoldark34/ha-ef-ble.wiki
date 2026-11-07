@@ -7,6 +7,8 @@ connection at a time - so if you want to manage the device through BLE from your
 need to disable this device in HA for that and later re-enable it to continue to collect data. It's
 an internal EF device limitation, so not much to do here...
 
+**STREAM 5000 owners**: see [STREAM 5000 Pack](STREAM-5000-Pack).
+
 ## WARNING: Support & Warranty
 
 Sorry, limited support and no warranty - you on your own and I take no responsibility for any of
