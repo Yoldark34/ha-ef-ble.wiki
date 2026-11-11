@@ -38,14 +38,6 @@ A setting shows its new value as soon as a battery accepts it. The next report c
 
 Switches between self-consumption, AI mode and schedule, with the same command as the app. Time of use and emergency stop are left out: they exist in the schema but only fall back to self-consumption.
 
-## Pack Standby
-
-Holds the pack in any mode by setting Pack Max Output Power and Pack Max Charging Power to 0 W. The values from before are kept and come back when you turn standby off.
-
-- While it is on, Home Assistant refuses to change these two limits, with an error.
-- A change made elsewhere, such as in the app, ends standby and is kept as it is. Home Assistant writes nothing back: a limit still at 0 W stays at 0 W, and the old values are dropped.
-- Standby survives a restart of Home Assistant.
-
 Turning the backup reserve off keeps its level: the switch and the level are two separate settings, so seeing 58 % there is normal.
 
 ## Sensors disabled by default
